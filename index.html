@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Военная гигиена | Медицина экстремальных сред</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Roboto+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f2;
+            color: #1e2a1f;
+            line-height: 1.5;
+        }
+
+        :root {
+            --olive-drab: #4a5b3e;
+            --olive-dark: #2c3827;
+            --khaki: #8b9a6e;
+            --sand: #d9cdad;
+            --clinical-white: #ffffff;
+            --medical-red: #9e2d2f;
+            --steel-gray: #3e4a3b;
+            --border-light: #e2e6df;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header {
+            background: var(--olive-dark);
+            border-bottom: 3px solid var(--medical-red);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .logo p {
+            color: var(--khaki);
+            font-size: 0.8rem;
+            font-family: monospace;
+            text-transform: uppercase;
+        }
+
+        .hero {
+            background: linear-gradient(107deg, rgba(44,56,39,0.92) 0%, rgba(74,91,62,0.85) 100%), url('https://images.unsplash.com/photo-1585435557343-3b092031a831?q=80&w=2070&auto=format') center/cover;
+            padding: 80px 0;
+            color: white;
+        }
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .hero .accent {
+            color: var(--sand);
+            border-left: 4px solid var(--medical-red);
+            padding-left: 20px;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 24px 0;
+        }
+        .hero-term {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin-top: 12px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin: 48px 0 24px 0;
+            border-bottom: 2px solid var(--khaki);
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin: 40px 0;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 32px;
+            margin: 40px 0;
+        }
+        
+        .card {
+            background: var(--clinical-white);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid var(--border-light);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+        }
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--medical-red);
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        
+        .scientist-card {
+            background: linear-gradient(135deg, #f8f5ea 0%, #f0ebdb 100%);
+            border-left: 5px solid var(--medical-red);
+        }
+        .scientist-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--medical-red);
+            margin-bottom: 8px;
+        }
+        .scientist-desc {
+            color: #3a4a35;
+            font-style: italic;
+        }
+
+        .glossary {
+            background: var(--clinical-white);
+            border-radius: 28px;
+            margin: 48px 0;
+            padding: 28px;
+            border: 1px solid var(--border-light);
+        }
+        .glossary h3 {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .term-row {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e9ece5;
+            padding: 16px 0;
+        }
+        .term-name {
+            font-weight: 700;
+            width: 300px;
+            font-family: 'Roboto Condensed', monospace;
+            font-size: 1.1rem;
+            color: var(--medical-red);
+        }
+        .term-desc {
+            flex: 1;
+            color: #2d3e2a;
+        }
+
+        .stats-banner {
+            background: var(--olive-drab);
+            border-radius: 28px;
+            padding: 36px 28px;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 48px 0;
+        }
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            font-family: monospace;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+        
+        .hygiene-detailed {
+            background: var(--clinical-white);
+            border-radius: 28px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-light);
+        }
+        .hygiene-header {
+            background: linear-gradient(135deg, var(--olive-dark) 0%, var(--olive-drab) 100%);
+            padding: 24px 32px;
+            color: white;
+        }
+        .hygiene-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hygiene-header h3 i {
+            color: var(--medical-red);
+            font-size: 2rem;
+        }
+        .hygiene-header p {
+            color: var(--sand);
+            font-size: 1rem;
+        }
+        .hygiene-content {
+            padding: 28px 32px;
+        }
+        .sub-section {
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 20px;
+        }
+        .sub-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .sub-section h4 {
+            font-size: 1.3rem;
+            color: var(--medical-red);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sub-section h4 i {
+            font-size: 1.2rem;
+            color: var(--olive-drab);
+        }
+        .sub-section ul, .norm-list {
+            margin-left: 28px;
+            margin-top: 12px;
+        }
+        .sub-section li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .norm-list li {
+            list-style-type: none;
+            position: relative;
+            padding-left: 24px;
+        }
+        .norm-list li:before {
+            content: "✓";
+            color: var(--medical-red);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        .term-badge {
+            background: #f0f3ea;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--olive-drab);
+            display: inline-block;
+            margin-right: 8px;
+        }
+        .warning-note {
+            background: #fff4e6;
+            border-left: 4px solid var(--medical-red);
+            padding: 16px 20px;
+            margin-top: 20px;
+            border-radius: 12px;
+        }
+        
+        .rector-quote {
+            background: linear-gradient(135deg, #2c3827 0%, #1e2a1a 100%);
+            border-radius: 28px;
+            padding: 48px 40px;
+            margin: 60px 0 40px 0;
+            position: relative;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+        }
+        .rector-quote::before {
+            content: '\f10d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 4rem;
+            color: rgba(139, 154, 110, 0.2);
+            position: absolute;
+            top: 20px;
+            left: 30px;
+        }
+        .quote-text {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: #f0f3e8;
+            font-style: italic;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+        }
+        .quote-author {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 16px;
+            border-top: 1px solid rgba(139, 154, 110, 0.4);
+            padding-top: 24px;
+            margin-top: 8px;
+        }
+        .author-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--sand);
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+        .author-title {
+            font-size: 0.85rem;
+            color: var(--khaki);
+        }
+        .quote-icon {
+            font-size: 2.5rem;
+            color: var(--medical-red);
+            opacity: 0.7;
+        }
+
+        /* Стили для блока авторства */
+        .author-block {
+            background: var(--clinical-white);
+            border-radius: 20px;
+            padding: 24px 32px;
+            margin: 40px 0 20px 0;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+        .author-block p {
+            font-size: 1rem;
+            color: var(--olive-drab);
+        }
+        .author-name-final {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--medical-red);
+            font-family: 'Roboto Condensed', sans-serif;
+            margin-top: 8px;
+        }
+        .group-number {
+            font-size: 0.9rem;
+            color: var(--khaki);
+            margin-top: 4px;
+        }
+
+        .footer {
+            background: var(--olive-dark);
+            color: #bdcbb2;
+            padding: 32px 0;
+            margin-top: 0;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .term-name {
+                width: 100%;
+                margin-bottom: 8px;
+            }
+            .hygiene-header h3 {
+                font-size: 1.4rem;
+            }
+            .hygiene-header, .hygiene-content {
+                padding: 20px;
+            }
+            .rector-quote {
+                padding: 32px 24px;
+            }
+            .quote-text {
+                font-size: 1rem;
+            }
+        }
+        button, .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--medical-red);
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--medical-red);
+        }
+        button:hover {
+            background: var(--medical-red);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <h1>MIL-HYG·COM</h1>
+                <p>Военная гигиена | Профилактика в войсках</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-term">
+                <i class="fas fa-shield-virus"></i>  Ключевая дисциплина: военно-полевая гигиена
+            </div>
+            <h2>Военная гигиена:<br> профилактика санитарно-эпидемического благополучия</h2>
+            <div class="accent">
+                Комплекс мероприятий по сохранению здоровья личного состава, боеспособности армии и предупреждению возникновения инфекционных заболеваний в полевых условиях.
+            </div>
+            <button class="btn-outline" onclick="alert('Гигиенические нормы. Руководство по военной гигиене')">Руководство по военной гигиене <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </section>
+
+    <div class="container">
+        
+        <!-- ИСТОРИЧЕСКАЯ ЗНАЧИМОСТЬ -->
+        <h2 class="section-title"><i class="fas fa-landmark"></i> Историческая значимость</h2>
+        <div class="accent" style="margin-bottom: 24px; color: #4a5b3e; border-left-color: var(--medical-red); padding-left: 20px;">
+            Становление военной гигиены связано с именами выдающихся русских ученых
+        </div>
+        <div class="grid-2">
+            <div class="card scientist-card">
+                <div class="scientist-name"><i class="fas fa-flask"></i> М.В. Ломоносов</div>
+                <div class="scientist-desc">В своих трудах заложил основы сохранения здоровья солдат. Впервые указал на необходимость гигиенического воспитания личного состава и важность профилактики заболеваний в войсках.</div>
+            </div>
+            <div class="card scientist-card">
+                <div class="scientist-name"><i class="fas fa-user-md"></i> Н.И. Пирогов</div>
+                <div class="scientist-desc">Впервые применил сортировку раненых и указал на огромную роль организации санитарного дела в полевых условиях. Основоположник военно-полевой хирургии и санитарной тактики.</div>
+            </div>
+            <div class="card scientist-card">
+                <div class="scientist-name"><i class="fas fa-microscope"></i> А.П. Доброславин</div>
+                <div class="scientist-desc">Основатель научной гигиены в России. Разработал конкретные нормативы для казарменного размещения войск, вентиляции и отопления воинских сооружений.</div>
+            </div>
+            <div class="card scientist-card">
+                <div class="scientist-name"><i class="fas fa-chalkboard-user"></i> Ф.Ф. Эрисман</div>
+                <div class="scientist-desc">Выдающийся гигиенист, создатель научной школы. Разработал гигиенические требования к питанию, водоснабжению и условиям быта военнослужащих.</div>
+            </div>
+        </div>
+
+        <!-- ========== РАЗДЕЛ 1: ГИГИЕНА РАЗМЕЩЕНИЯ ВОЙСК ========== -->
+        <div class="hygiene-detailed">
+            <div class="hygiene-header">
+                <h3><i class="fas fa-building"></i> 1. Гигиена размещения войск</h3>
+                <p>Санитарно-техническое обеспечение условий обитания личного состава в стационарных и полевых условиях</p>
+            </div>
+            <div class="hygiene-content">
+                <div class="sub-section">
+                    <h4><i class="fas fa-home"></i> Казарменно-жилищный фонд (стационарное размещение)</h4>
+                    <ul class="norm-list">
+                        <li><span class="term-badge">Норматив</span> <strong>Кубатура воздуха:</strong> не менее 15 м³ на одного военнослужащего</li>
+                        <li><span class="term-badge">Норматив</span> <strong>Площадь на человека:</strong> не менее 4–6 м² (в зависимости от рода войск)</li>
+                        <li><span class="term-badge">Температурный режим:</span> 18–20°C в жилых помещениях, 15–17°C в коридорах и подсобных помещениях</li>
+                        <li><span class="term-badge">Вентиляция:</span> кратность воздухообмена 2–3 раза в час (естественная + механическая). Проветривание — не менее 3 раз в сутки по 15–20 минут</li>
+                        <li><span class="term-badge">Освещение:</span> коэффициент естественного освещения (КЕО) не менее 1,0–1,5%; искусственное освещение — 100–150 люкс</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-campground"></i> Полевое размещение (палатки, землянки, блиндажи)</h4>
+                    <ul>
+                        <li><strong>Палатки УСБ (унифицированные санитарно-бытовые):</strong> расчет на 10–20 человек, обязательное наличие системы отопления (печи-времянки, теплогенераторы).</li>
+                        <li><strong>Землянки и блиндажи:</strong> заглубление не менее 1,5–2 м, накат из бревен или бетонных плит. Оборудование вентиляционными коробами (приток/вытяжка).</li>
+                        <li><strong>Требования к расположению лагеря:</strong> возвышенная, проветриваемая местность на расстоянии не менее 1 км от источников загрязнения (скотомогильники, свалки).</li>
+                        <li><strong>Гигиенические нормативы для полевых условий:</strong> температура в отапливаемых помещениях не ниже +12°C, влажность — 40–60%.</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-fort-awesome"></i> Фортификационные сооружения (ДОТы, ДЗОТы, укрытия)</h4>
+                    <ul>
+                        <li>Организация принудительной вентиляции с фильтровентиляционными установками (ФВУ) для защиты от ОМП.</li>
+                        <li>Создание системы водоотведения — исключение застоя воды и сырости.</li>
+                        <li>Обеспечение минимальной кубатуры воздуха на человека: 2–3 м³ при кратковременном пребывании, 4–5 м³ при длительном (более 6 часов).</li>
+                        <li>Организация мест для приема пищи и отправления физиологических нужд изолированно от основного пространства.</li>
+                    </ul>
+                    <div class="warning-note">
+                        <i class="fas fa-exclamation-triangle"></i> <strong>Особое внимание:</strong> профилактика сырости и плесени в фортификационных сооружениях — применение осушителей воздуха, регулярное проветривание, гидроизоляция стен.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== РАЗДЕЛ 2: ГИГИЕНА ПИТАНИЯ ========== -->
+        <div class="hygiene-detailed">
+            <div class="hygiene-header">
+                <h3><i class="fas fa-utensils"></i> 2. Гигиена питания</h3>
+                <p>Организация рационального, сбалансированного и безопасного питания личного состава</p>
+            </div>
+            <div class="hygiene-content">
+                <div class="sub-section">
+                    <h4><i class="fas fa-calculator"></i> Энергетическая ценность и нутриентный состав</h4>
+                    <ul class="norm-list">
+                        <li><span class="term-badge">Общевойсковой паек</span> 4300–4700 ккал/сутки</li>
+                        <li><span class="term-badge">Повышенные нормы</span> для Арктики: до 5500–6000 ккал/сутки</li>
+                        <li><span class="term-badge">Повышенные нормы</span> для пустынь и жаркого климата: коррекция за счет углеводов и минеральных веществ</li>
+                        <li><span class="term-badge">Белки:</span> 110–130 г (50–60% животного происхождения)</li>
+                        <li><span class="term-badge">Жиры:</span> 100–120 г (25–30% растительные)</li>
+                        <li><span class="term-badge">Углеводы:</span> 550–650 г</li>
+                        <li><span class="term-badge">Соотношение Б:Ж:У</span> — 1:1:4,5</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-apple-alt"></i> Витаминизация и минеральное обеспечение</h4>
+                    <ul>
+                        <li><strong>Аскорбиновая кислота (витамин С):</strong> обязательное добавление в готовую пищу из расчета 50–100 мг на человека в сутки (в полевых условиях — до 150 мг).</li>
+                        <li><strong>Поливитаминные препараты:</strong> «Гексавит», «Ревит», «Ундевит» — курсами по 30 дней при дефиците свежих овощей и фруктов.</li>
+                        <li><strong>Минеральные вещества:</strong> контроль поступления кальция (1000–1200 мг), фосфора (1500–1800 мг), магния (400–500 мг), калия (3000–4000 мг).</li>
+                        <li><strong>Водорастворимые витамины группы В:</strong> при повышенных физических нагрузках дозировка увеличивается на 30–50%.</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-microscope"></i> Контроль доброкачественности продуктов</h4>
+                    <ul>
+                        <li><strong>Органолептическая оценка:</strong> цвет, запах, консистенция, вкус — перед каждой выдачей пищи.</li>
+                        <li><strong>Лабораторный контроль:</strong> отбор проб для бактериологического исследования (КМАФАнМ, БГКП, патогенная микрофлора).</li>
+                        <li><strong>Сроки хранения ИРП (индивидуальных рационов питания):</strong> от 6 до 24 месяцев в зависимости от температурных условий.</li>
+                        <li><strong>Запрещается:</strong> использование консервов с бомбажом, продуктов с истекшим сроком годности, с признаками порчи.</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-tint"></i> Питьевой режим и водопотребление</h4>
+                    <ul>
+                        <li><strong>Нормы водопотребления:</strong> в умеренном климате — 2,5–3 л/сутки, в жарком климате (пустыня) — 5–10 л/сутки, в Арктике — 3–4 л/сутки.</li>
+                        <li><strong>Режим приема жидкости:</strong> дробно, малыми порциями (150–200 мл) каждые 30–40 минут при интенсивной физической нагрузке.</li>
+                        <li><strong>Контроль водно-солевого баланса:</strong> при усиленном потоотделении — добавление солей калия, натрия, магния (растворы регидрона, специальные таблетированные формы).</li>
+                        <li><strong>Профилактика обезвоживания:</strong> ограничение кофеина, запрет на употребление алкоголя в полевых условиях.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== РАЗДЕЛ 3: ГИГИЕНА ВОДОСНАБЖЕНИЯ ========== -->
+        <div class="hygiene-detailed">
+            <div class="hygiene-header">
+                <h3><i class="fas fa-tint"></i> 3. Гигиена водоснабжения</h3>
+                <p>Обеспечение войск доброкачественной водой в стационарных и полевых условиях</p>
+            </div>
+            <div class="hygiene-content">
+                <div class="sub-section">
+                    <h4><i class="fas fa-flask"></i> Санитарно-химические и микробиологические нормативы</h4>
+                    <ul class="norm-list">
+                        <li><span class="term-badge">Коли-индекс</span> не более 3 (в полевых условиях допускается до 10)</li>
+                        <li><span class="term-badge">Остаточный свободный хлор</span> 0,3–0,5 мг/л</li>
+                        <li><span class="term-badge">Общее микробное число (ОМЧ)</span> не более 100 КОЕ/мл</li>
+                        <li><span class="term-badge">Отсутствие</span> патогенных микроорганизмов (сальмонеллы, шигеллы, холерный вибрион)</li>
+                        <li><span class="term-badge">Мутность</span> не более 1,5 мг/л, <span class="term-badge">цветность</span> не более 20 градусов</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-map-marked-alt"></i> Полевое водоснабжение: разведка и добыча</h4>
+                    <ul>
+                        <li><strong>Разведка водоисточников:</strong> оценка дебита (производительности), удаленности от позиций, санитарного состояния.</li>
+                        <li><strong>Типы источников:</strong> открытые водоемы (реки, озера), подземные воды (колодцы, скважины), привозная вода.</li>
+                        <li><strong>Добыча воды:</strong> использование буровых установок ПБУ-100, механизированных водопунктов МВП-5.</li>
+                        <li><strong>Опреснение морской воды:</strong> опреснительные установки УОС-50, УОС-200 для нужд ВМФ и береговых подразделений.</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-filter"></i> Очистка и обеззараживание воды</h4>
+                    <ul>
+                        <li><strong>Станции комплексной водоподготовки (СКВ):</strong> СКВ-2,5; СКВ-10; СКВ-25 — производительность от 2,5 до 25 м³/час.</li>
+                        <li><strong>Модульные армейские фильтровальные станции (МАФС):</strong> многоступенчатая очистка (коагуляция, осветление, сорбция, обеззараживание).</li>
+                        <li><strong>Таблетированные препараты:</strong> пантоцид (1 таблетка на 0,5–0,75 л воды, время обеззараживания 30–60 мин), акватабс, аквасепт.</li>
+                        <li><strong>Полевые фильтры:</strong> тканево-угольные фильтры «Тулес», «Родник» для индивидуального использования.</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-truck"></i> Хранение и доставка воды</h4>
+                    <ul>
+                        <li><strong>Резинотканевые резервуары (РДВ):</strong> емкость от 500 до 5000 литров, оборудование для дезинфекции.</li>
+                        <li><strong>Автоцистерны:</strong> АЦ-4,2, АЦ-5,5 — специальная обработка внутренней поверхности перед забором воды.</li>
+                        <li><strong>Полевые водоразборные пункты:</strong> организация санитарной зоны (радиус не менее 50 м), регулярный контроль качества воды.</li>
+                    </ul>
+                    <div class="warning-note">
+                        <i class="fas fa-biohazard"></i> <strong>Санитарно-эпидемиологическая разведка воды:</strong> при подозрении на бактериологическое или химическое заражение проводится экспресс-анализ с использованием войсковых полевых лабораторий (ПХЛ, ВПХЛ).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== РАЗДЕЛ 4: ГИГИЕНА ОДЕЖДЫ И ОБУВИ ========== -->
+        <div class="hygiene-detailed">
+            <div class="hygiene-header">
+                <h3><i class="fas fa-vest"></i> 4. Гигиена одежды и обуви</h3>
+                <p>Защита от неблагоприятных факторов внешней среды и поражающих факторов оружия</p>
+            </div>
+            <div class="hygiene-content">
+                <div class="sub-section">
+                    <h4><i class="fas fa-shield-alt"></i> Защита от поражающих факторов современного оружия</h4>
+                    <ul>
+                        <li><strong>Общевойсковой защитный комплект (ОЗК):</strong> защита от отравляющих веществ, радиоактивной пыли, биологических аэрозолей.</li>
+                        <li><strong>Легкий защитный костюм Л-1:</strong> для работы на зараженной местности.</li>
+                        <li><strong>Фильтрующие элементы:</strong> сменные фильтры для противогазов, защита от аэрозолей и паров.</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-temperature-low"></i> Теплозащитные свойства обмундирования</h4>
+                    <ul>
+                        <li><strong>Арктический комплект:</strong> многослойная система (термобелье, флис, утепленная куртка, ветрозащитный слой) — сохранение тепла до -50°C.</li>
+                        <li><strong>Пустынный комплект:</strong> ткани с высокими влаговыводящими свойствами, светоотражающие элементы, защита от ультрафиолета (UPF 50+).</li>
+                        <li><strong>Требования к материалам:</strong> воздухопроницаемость (не менее 50 дм³/м²·с), гигроскопичность (8–12%), паропроницаемость.</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-shoe-prints"></i> Профилактика заболеваний стоп</h4>
+                    <ul>
+                        <li><strong>«Окопная стопа» (траншейная стопа):</strong> профилактика — ежедневная смена портянок или носков, сушка обуви, обработка стоп противогрибковыми средствами (клотримазол, тербинафин).</li>
+                        <li><strong>Правильный подбор обуви:</strong> размер с запасом 0,5–1 см, использование стелек-супинаторов.</li>
+                        <li><strong>Грибковые заболевания:</strong> регулярный осмотр личного состава, обработка обуви формалином или уксусной кислотой.</li>
+                        <li><strong>Потертости и мозоли:</strong> использование пластырей, своевременное устранение складок портянок.</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-pump-soap"></i> Уход за обмундированием</h4>
+                    <ul>
+                        <li><strong>Санитарная обработка:</strong> дезинфекция и дезинсекция вещевого имущества в полевых условиях с помощью дезинфекционно-душевых установок (ДДА-66, ДДА-2).</li>
+                        <li><strong>Стирка и сушка:</strong> организация полевых прачечных, использование моющих средств с антибактериальным эффектом.</li>
+                        <li><strong>Сезонная смена:</strong> переход на зимнее/летнее обмундирование по приказу командира с учетом климатических условий.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== РАЗДЕЛ 5: ГИГИЕНА ТРУДА ВОЕННОСЛУЖАЩИХ ========== -->
+        <div class="hygiene-detailed">
+            <div class="hygiene-header">
+                <h3><i class="fas fa-microchip"></i> 5. Гигиена труда военнослужащих</h3>
+                <p>Охрана здоровья личного состава при воздействии профессиональных вредностей</p>
+            </div>
+            <div class="hygiene-content">
+                <div class="sub-section">
+                    <h4><i class="fas fa-submarine"></i> Особенности по родам войск</h4>
+                    <ul>
+                        <li><strong>Подводники:</strong> гипоксия (пониженное парциальное давление кислорода), замкнутое пространство, психоэмоциональное напряжение. Контроль состава воздуха (CO₂ не более 0,5%, O₂ 19–21%).</li>
+                        <li><strong>Летчики:</strong> высотный фактор (декомпрессия), перегрузки (до +9G), гипоксия. Использование высотного компенсирующего костюма (ВКК), кислородного оборудования.</li>
+                        <li><strong>Танкисты:</strong> шум (до 110–120 дБ), вибрация (локальная и общая), загазованность (оксид углерода, акролеин).</li>
+                        <li><strong>Ракетчики:</strong> токсичные компоненты ракетного топлива (гептил, амил), электромагнитные поля СВЧ-диапазона.</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-volume-up"></i> Шум и вибрация</h4>
+                    <ul class="norm-list">
+                        <li><span class="term-badge">ПДУ шума</span> 80 дБА (для постоянных рабочих мест)</li>
+                        <li><span class="term-badge">Предельный уровень</span> при кратковременном воздействии — 110 дБА</li>
+                        <li><span class="term-badge">Средства защиты:</span> противошумные наушники, вкладыши («беруши»)</li>
+                        <li><span class="term-badge">Вибрация:</span> контроль виброскорости, виброускорения. Использование виброгасящих сидений, перчаток</li>
+                        <li><span class="term-badge">Медицинский контроль:</span> аудиометрия 1 раз в год, вестибулярные пробы</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-wifi"></i> Электромагнитные излучения</h4>
+                    <ul>
+                        <li><strong>Нормирование:</strong> интенсивность СВЧ-излучения не более 10 мкВт/см² при полном рабочем дне.</li>
+                        <li><strong>Защита:</strong> экранирование источников, использование защитных очков, удаленные рабочие места.</li>
+                        <li><strong>Контроль:</strong> измерения уровней ЭМП перед началом эксплуатации РЛС, радиопередающих устройств.</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-brain"></i> Психоэмоциональные перегрузки</h4>
+                    <ul>
+                        <li><strong>Боевой стресс:</strong> профилактика психологической подготовки, работа военных психологов.</li>
+                        <li><strong>Нормирование боевого дежурства:</strong> максимальная продолжительность непрерывного дежурства — 12 часов, с последующим отдыхом не менее 24 часов.</li>
+                        <li><strong>Методы релаксации:</strong> аутогенная тренировка, дыхательные упражнения, психологическая разгрузка.</li>
+                    </ul>
+                    <div class="warning-note">
+                        <i class="fas fa-heartbeat"></i> <strong>Медицинский контроль:</strong> предсменные и послесменные осмотры, оценка функционального состояния (ЧСС, АД, вариабельность сердечного ритма).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== РАЗДЕЛ 6: ГИГИЕНА ФИЗИЧЕСКОЙ ПОДГОТОВКИ И БОЕВОГО ДЕЖУРСТВА ========== -->
+        <div class="hygiene-detailed">
+            <div class="hygiene-header">
+                <h3><i class="fas fa-dumbbell"></i> 6. Гигиена физической подготовки и боевого дежурства</h3>
+                <p>Оптимизация нагрузок и восстановительных процессов в режиме боевой деятельности</p>
+            </div>
+            <div class="hygiene-content">
+                <div class="sub-section">
+                    <h4><i class="fas fa-heart"></i> Профилактика перетренированности</h4>
+                    <ul>
+                        <li><strong>Контроль функционального состояния:</strong> измерение ЧСС до и после нагрузки (восстановление за 5–10 минут — норма).</li>
+                        <li><strong>Признаки перетренированности:</strong> нарушение сна, снижение аппетита, тахикардия в покое, снижение спортивных результатов.</li>
+                        <li><strong>Индивидуализация нагрузок:</strong> распределение по группам физической подготовленности (А, Б, В).</li>
+                        <li><strong>Принцип постепенности:</strong> увеличение нагрузок не более чем на 10–15% в неделю.</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-sun"></i> Профилактика перегревания и переохлаждения</h4>
+                    <ul>
+                        <li><strong>В жарком климате:</strong> занятия в утренние и вечерние часы, питьевой режим (300–400 мл каждые 30–40 мин), головные уборы светлого цвета.</li>
+                        <li><strong>В холодном климате:</strong> многослойная одежда, защита открытых участков тела, перерывы для обогрева каждые 45–60 минут.</li>
+                        <li><strong>Тепловой удар:</strong> первая помощь — перенос в тень, холодные компрессы на крупные сосуды, вызов медицинского персонала.</li>
+                        <li><strong>Обморожение:</strong> профилактика — сухая обувь, активные движения, исключение курения на морозе.</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-bed"></i> Организация сна и отдыха в полевых условиях</h4>
+                    <ul class="norm-list">
+                        <li><span class="term-badge">Минимальная продолжительность сна</span> в боевых условиях — не менее 4–6 часов непрерывно</li>
+                        <li><span class="term-badge">Оптимальная продолжительность</span> — 7–8 часов в сутки</li>
+                        <li><span class="term-badge">Чередование смен</span> — не более 12 часов активного боевого дежурства</li>
+                        <li><span class="term-badge">«Гигиенические окна»</span> — 2–3 перерыва по 15–20 минут для восстановления</li>
+                        <li><span class="term-badge">Сон в движении</span> — организация «вахтенного сна» в транспортных средствах при совершении маршей</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-hiking"></i> Гигиена длительных маршей</h4>
+                    <ul>
+                        <li><strong>Экипировка:</strong> правильная подгонка снаряжения (центр тяжести, фиксация), вес не более 30–35 кг.</li>
+                        <li><strong>Режим движения:</strong> 50–60 минут хода, 10–15 минут привал. В жарком климате — сокращение времени хода до 30–40 минут.</li>
+                        <li><strong>Профилактика травматизма:</strong> контроль за состоянием обуви, предупреждение потертостей, своевременное выявление жалоб.</li>
+                        <li><strong>Водно-солевой режим:</strong> обязательное употребление подсоленной воды (0,1–0,2% NaCl) при интенсивном потоотделении.</li>
+                    </ul>
+                </div>
+                <div class="sub-section">
+                    <h4><i class="fas fa-chart-line"></i> Медицинский контроль физической подготовки</h4>
+                    <ul>
+                        <li><strong>Этапный контроль:</strong> допуск к занятиям (врачебный осмотр), текущий контроль (самочувствие, внешние признаки утомления), итоговый контроль (результаты сдачи нормативов).</li>
+                        <li><strong>Противопоказания:</strong> острые заболевания, обострение хронических патологий, травмы.</li>
+                        <li><strong>Группы здоровья:</strong> распределение на основную, подготовительную и специальную группы для занятий физической подготовкой.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Терминологический блок с мед.терминами -->
+        <div class="glossary">
+            <h3><i class="fas fa-book-open"></i> Глоссарий военной гигиены</h3>
+            <div class="term-row">
+                <div class="term-name">Обсеменённость патогенами</div>
+                <div class="term-desc">Концентрация микроорганизмов (бактерий, вирусов) на объектах внешней среды. Нормируется по <strong>КМАФАнМ</strong> (количество мезофильных аэробных и факультативно-анаэробных микроорганизмов).</div>
+            </div>
+            <div class="term-row">
+                <div class="term-name">Санитарно-эпидемиологическая разведка</div>
+                <div class="term-desc">Комплекс мероприятий по выявлению очагов инфекционных заболеваний, зараженности воды и почвы в районе дислокации подразделений. Включает экспресс-методы: метод флотации, люминесцентная микроскопия.</div>
+            </div>
+            <div class="term-row">
+                <div class="term-name">Дератизация</div>
+                <div class="term-desc">Система истребления грызунов — переносчиков туляремии, лептоспироза, чумы. Применяются родентициды (зоокумарин, бродифакум) в полевых условиях.</div>
+            </div>
+            <div class="term-row">
+                <div class="term-name">Аэрозольная дезинфекция</div>
+                <div class="term-desc">Обработка вооружения, техники, помещений с помощью генераторов аэрозолей (перекись водорода, гипохлорит) для уничтожения спорообразующих бактерий.</div>
+            </div>
+            <div class="term-row">
+                <div class="term-name">КМАФАнМ</div>
+                <div class="term-desc">Количество мезофильных аэробных и факультативно-анаэробных микроорганизмов — основной показатель бактериологической обсемененности продуктов питания и воды.</div>
+            </div>
+            <div class="term-row">
+                <div class="term-name">ПДУ (предельно допустимые уровни)</div>
+                <div class="term-desc">Нормативные значения воздействия физических факторов (шум, вибрация, ЭМП), не оказывающие негативного влияния на здоровье военнослужащих.</div>
+            </div>
+        </div>
+
+        <!-- Цифры: эпидемиологическая статистика -->
+        <div class="stats-banner">
+            <div class="stat-item">
+                <div class="stat-number">↓ 42%</div>
+                <div class="stat-label">снижение кишечных инфекций при централизованном водоснабжении</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">эффективность вакцинопрофилактики (туляремия, гепатит А)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24 ч</div>
+                <div class="stat-label">предельный срок развертывания санэпид лагеря по нормативам</div>
+            </div>
+        </div>
+
+        <!-- Цитата из руководства -->
+        <div style="background: #eef2e6; padding: 28px; border-radius: 24px; margin: 40px 0; border-left: 8px solid var(--medical-red);">
+            <p style="font-size: 1.1rem; font-weight: 500;"><i class="fas fa-quote-left" style="margin-right: 12px; color: var(--medical-red);"></i> «Гигиена в войсках — основа не только здоровья, но и боеготовности. Санитарно-гигиеническое состояние подразделения является прямым показателем его мобильности и способности выполнять боевые задачи».</p>
+            <p style="margin-top: 12px;">— Руководство по военной гигиене</p>
+        </div>
+
+        <!-- Цитата И.Э. Есауленко (с исправлением: бывший ректор) -->
+        <div class="rector-quote">
+            <div class="quote-text">
+                «Студент-медик – это будущий врач, которому придётся спасать человеческие жизни, порой, в очень сложных условиях. А для этого он должен быть высококлассным специалистом, который не просто прекрасно знает теорию, но и умеет применять её на практике. И это не просто громкие слова. Когда я учился на врача, много часов находился в больничной палате с пациентами. Здорово, что наши студенты также проводят много времени в стенах больниц и поликлиник. Этому способствует и то, что из 60 кафедр только 20 находятся в корпусах вуза, а остальные – в учреждениях практического здравоохранения».
+            </div>
+            <div class="quote-author">
+                <div>
+                    <div class="author-name">Игорь Эдуардович Есауленко</div>
+                    <div class="author-title">бывший ректор ВГМУ им. Н.Н. Бурденко, академик РАО, заслуженный врач РФ</div>
+                </div>
+                <i class="fas fa-user-graduate quote-icon"></i>
+            </div>
+        </div>
+
+        <!-- БЛОК АВТОРСТВА -->
+        <div class="author-block">
+            <p><i class="fas fa-pen-fancy"></i> Автор:</p>
+            <div class="author-name-final">Шульгина Ангелина Сергеевна</div>
+            <div class="group-number">Л-210</div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© Военно-медицинское управление | Информационно-аналитический портал по военной гигиене и профилактической медицине</p>
+        </div>
+    </footer>
+</body>
+</html>
